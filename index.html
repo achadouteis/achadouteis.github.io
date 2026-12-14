@@ -33,10 +33,10 @@ footer{margin-top:36px;font-size:12px;line-height:1.5;opacity:.55;text-align:cen
 <header><img src="img/logo.jpg" alt=""><div><b>achado.uteis</b><span>achadinhos úteis para casa e quarto</span></div>
 <a class="ig" href="https://www.instagram.com/achado.uteis/">Instagram</a></header>
 <h1>Viu no post? Procura o número aqui.</h1>
-<p class="lead">Cada produto dos posts tem um número. Toca no card para abrir direto na Shopee.</p>
+<p class="lead">Cada produto dos posts tem um número. Toca no card para abrir direto na Shopee ou no Mercado Livre.</p>
 <div class="search"><input id="q" inputmode="search" placeholder="Número ou nome (ex.: 3, luminária)" autocomplete="off"></div>
 <div class="grid" id="g"></div>
-<footer>Contém links de afiliado: ao comprar por eles, ganho uma pequena comissão da Shopee, sem custo extra para você. Preços e estoque podem mudar a qualquer momento; confira na Shopee antes de comprar.</footer>
+<footer>Contém links de afiliado: ao comprar por eles, ganho uma pequena comissão da Shopee ou do Mercado Livre, sem custo extra para você. Preços e estoque podem mudar a qualquer momento; confira na loja antes de comprar.</footer>
 </div>
 <script>
 let P=[];
@@ -46,7 +46,7 @@ function draw(){const v=norm(q.value.trim());
   const list=P.filter(p=>!v||String(p.n)===v.replace(/^0+/,'')||norm(p.nome).includes(v));
   g.innerHTML=list.length?list.map(p=>`<a class="card" href="${p.link}" target="_blank" rel="noopener sponsored">
     <div class="ph" style="background-image:url('${p.img}')"><span class="n">nº ${String(p.n).padStart(2,'0')}</span></div>
-    <div class="t">${p.nome}</div><div class="go">Ver na Shopee</div></a>`).join(''):'<div class="empty">Nada com esse número ainda.</div>';}
+    <div class="t">${p.nome}</div><div class="go">Ver ${p.loja==='mercadolivre'?'no Mercado Livre':'na Shopee'}</div></a>`).join(''):'<div class="empty">Nada com esse número ainda.</div>';}
 fetch('produtos.json').then(r=>r.json()).then(d=>{P=d.sort((a,b)=>b.n-a.n);const h=location.hash.slice(1);if(h)q.value=h;draw();});
 q.addEventListener('input',draw);
 </script></body></html>
